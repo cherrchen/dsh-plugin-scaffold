@@ -1,24 +1,28 @@
+<div align="center">
+
 # Plans
 
-中文：[README.md](./README.md)
+[中文](./README.md) | English
+
+</div>
 
 ## What Belongs Here
 
-Implementation plans for large development tasks, such as:
+Implementation designs and execution plans for **individual, concrete tasks** only, such as:
 
-- Features;
-- Refactors;
-- Migrations;
-- Architectural changes.
+- A single feature;
+- A module refactor;
+- A migration;
+- An architectural change.
 
 ## Directory Layout
 
 ```text
-active/     plans that are in progress or not yet started
-completed/  completed plans
+active/     per-task plans that are in progress or not yet started
+completed/  completed and archived per-task plans
 ```
 
-When a task is finished, move its plan from `active/` to `completed/`:
+Once a task is finished and verified, move its plan from `active/` to `completed/`:
 
 ```text
 active/
@@ -30,22 +34,18 @@ Plans with long-term reference value should not be deleted.
 
 ## What Does Not Belong Here
 
+- **Cross-version roadmaps, milestone schedules, or progress ledgers** (the Single Source of Truth is [`../roadmap/README.md`](../roadmap/README.md); never maintain them under `docs/plans/`);
 - Scratch TODOs for small tasks;
 - Abandoned drafts with no reference value (just delete those);
 - Formal design documents (goes to `../architecture/`, or use `../../.agent/templates/design.md`).
 
 ## Current State
 
-active:
+active: none.
 
-- [2026-10-20-dsh-plugin-scaffold.md](./active/2026-10-20-dsh-plugin-scaffold.md) — the DSH plugin scaffold development path and **progress ledger**: initialization (bundle skeleton, compatibility contract, build/verification chain, documentation system) is complete; `v0.0.0` unreleased.
+completed:
 
-completed: none yet.
-
-### Numbering
-
-- This repository only has an initialization stage; derived projects define their own milestones.
-- Single source of truth: the roadmap's [progress ledger](./active/2026-10-20-dsh-plugin-scaffold.md#进度总账).
+- [2026-10-20-dsh-plugin-scaffold.md](./completed/2026-10-20-dsh-plugin-scaffold.md) — DSH plugin scaffold initialization implementation plan (completed and archived; release status, numbering, and milestones live in the [roadmap](../roadmap/README.md)).
 
 ## Naming Convention
 

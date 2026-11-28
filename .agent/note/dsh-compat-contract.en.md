@@ -1,6 +1,10 @@
+<div align="center">
+
 # Agent Note: The DSH Compatibility Contract
 
-中文：[dsh-compat-contract.md](./dsh-compat-contract.md)
+[中文](./dsh-compat-contract.md) | English
+
+</div>
 
 This repository turned "which upstream releases this plugin supports" into a code contract. This note records the pitfalls a future Agent is most likely to hit.
 

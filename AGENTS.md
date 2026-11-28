@@ -27,17 +27,19 @@ Do not keep important project knowledge only in chat history, issue comments, or
 
 ## Documentation Locations
 
+- `docs/roadmap/` — cross-version roadmap, milestones, version numbering, and progress ledger (`docs/roadmap/README.md` is the single source of truth for release *state*)
 - `docs/requirements/` — requirements
 - `docs/architecture/` — architecture and system design
 - `docs/decisions/` — Architecture Decision Records
-- `docs/plans/` — active and completed implementation plans
+- `docs/plans/` — active and completed single-task implementation plans (`active/` → `completed/`; never cross-version roadmaps or progress ledgers)
 - `docs/development/` — development workflow and engineering practices
+- `docs/guide/` — user-facing operational details and semantics omitted from the top-level README
 - `docs/reference/` — stable technical reference
 - `docs/troubleshooting/` — recurring problems and verified solutions
 - `.agent/note/` — durable Agent-oriented project knowledge
 - `.agent/templates/` — templates used by Coding Agents
 - `.agent/skills/documentation/SKILL.md` — documentation maintenance rules
-- `CHANGELOG.md` / `CHANGELOG.en.md` — the user-visible changes of every released version, one section per release. This is the only home for "what changed in version X": the roadmap progress ledger owns release *state*, the CHANGELOG owns release *content*. Each release updates it before the tag is created (see `docs/development/release-workflow.md`).
+- `CHANGELOG.md` / `CHANGELOG.en.md` — the user-visible changes of every released version, one section per release. This is the only home for "what changed in version X": the roadmap progress ledger (`docs/roadmap/README.md`) owns release *state*, the CHANGELOG owns release *content*. Each release updates it before the tag is created (see `docs/development/release-workflow.md`).
 
 ## Documentation Maintenance
 
@@ -84,13 +86,13 @@ The two files are treated as one logical document: when you update one, check wh
 
 All README documents and formal documents under `.agent/note/` must follow this convention. Do not create empty `.en.md` files for other document types unless bilingual maintenance is actually needed.
 
-The changelog is maintained as a bilingual pair too (`CHANGELOG.md` / `CHANGELOG.en.md`): it is a user-facing document that ships inside the npm tarball alongside both READMEs, so an English reader must not hit a Chinese-only release history. Other types — ADRs, plans, reference, and troubleshooting entries — stay Chinese-only unless a real need appears.
+The changelog is maintained as a bilingual pair too (`CHANGELOG.md` / `CHANGELOG.en.md`): it is a user-facing document that ships inside the npm tarball alongside both READMEs, so an English reader must not hit a Chinese-only release history. Every paired bilingual document (`README`s, `.agent/note/` formal notes, and `CHANGELOG`) uses the unified centered title and language-switcher bar convention specified in `.agent/skills/documentation/SKILL.md`. Other types — ADRs, plans, reference, and troubleshooting entries — stay Chinese-only unless a real need appears.
 
 ## Current Project State
 
 The project is the out-of-tree DSH plugin scaffold (`@dsh-electron/dsh-plugin-scaffold`): a runnable starting point for future DSH plugins, containing the bundle skeleton, the compatibility contract, the build/test/smoke chain, and the documentation system, without any product behavior of its own.
 
-The repository is in its initialization stage (`v0.0.0`, unreleased). Progress, numbering and release state have exactly one home: the progress ledger in `docs/plans/active/2026-10-20-dsh-plugin-scaffold.md`. The user-visible changes of each released version have exactly one home as well: `CHANGELOG.md` / `CHANGELOG.en.md`, which every release updates in the same change.
+The repository is in its initialization stage (`v0.0.0`, unreleased). Progress, numbering and release state have exactly one home: the progress ledger in `docs/roadmap/README.md` (with the archived initialization plan in `docs/plans/completed/2026-10-20-dsh-plugin-scaffold.md`). The user-visible changes of each released version have exactly one home as well: `CHANGELOG.md` / `CHANGELOG.en.md`, which every release updates in the same change.
 
 When deriving a real plugin from this scaffold, follow the rename checklist in the README before writing feature code.
 

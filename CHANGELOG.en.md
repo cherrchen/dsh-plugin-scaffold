@@ -1,12 +1,16 @@
+<div align="center">
+
 # Changelog
+
+[中文](./CHANGELOG.md) | English
+
+</div>
 
 This file records the user-visible changes of every **released** version.
 
-中文: [CHANGELOG.md](./CHANGELOG.md)
-
 - Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
-- Installation, supported upstream runtimes, and known limitations are in the [README](./README.md).
-- Per-release implementation evidence, numbering, and release state live in the [roadmap progress ledger](./docs/plans/active/2026-10-20-dsh-plugin-scaffold.md#进度总账); GitHub Release bodies are generated from commit history by `scripts/release-notes.mjs` and are the complete raw list beyond this file.
+- Installation, supported upstream runtimes, and known limitations are in the [README](./README.en.md).
+- Per-release implementation evidence, numbering, and release state live in the [roadmap progress ledger](./docs/roadmap/README.en.md#progress-ledger); GitHub Release bodies are generated from commit history by `scripts/release-notes.mjs` and are the complete raw list beyond this file.
 
 ## [Unreleased]
 

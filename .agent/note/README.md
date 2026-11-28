@@ -1,6 +1,10 @@
+<div align="center">
+
 # Agent 笔记（note）
 
-English: [README.en.md](./README.en.md)
+中文 | [English](./README.en.md)
+
+</div>
 
 本目录是后续 Coding Agent 长期沉淀项目知识的位置。
 
@@ -20,6 +24,7 @@ English: [README.en.md](./README.en.md)
 
 ## 当前状态
 
+- [doc-system-boundaries.md](./doc-system-boundaries.md) — 文档系统边界与唯一真源：Roadmap、Plan、ADR、CHANGELOG 四者各自的单一真相源职责与更新时机。
 - [dsh-compat-contract.md](./dsh-compat-contract.md) — DSH 兼容性契约：allowlist 的唯一真源、`dshPluginScaffoldCompat` 门禁对测试的影响、`src/compat/` 适配层规则、升级车道用法与容易踩的安静坑。
 
 ## 不应该存放什么

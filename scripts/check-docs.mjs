@@ -22,11 +22,26 @@ const IGNORED_DIRECTORIES = new Set([
   ".dsh-smoke",
 ]);
 
-// Directories managed by the bilingual documentation rules.
+// Directories managed by the bilingual and structural documentation rules.
+const DOCS_DIR = path.join(REPO_ROOT, "docs");
+const ROADMAP_DIR = path.join(DOCS_DIR, "roadmap");
+const PLANS_DIR = path.join(DOCS_DIR, "plans");
 const AGENT_NOTE_DIR = path.join(REPO_ROOT, ".agent", "note");
-const PLANS_ACTIVE_DIR = path.join(REPO_ROOT, "docs", "plans", "active");
-const PLANS_COMPLETED_DIR = path.join(REPO_ROOT, "docs", "plans", "completed");
-const DECISIONS_DIR = path.join(REPO_ROOT, "docs", "decisions");
+const PLANS_ACTIVE_DIR = path.join(PLANS_DIR, "active");
+const PLANS_COMPLETED_DIR = path.join(PLANS_DIR, "completed");
+const DECISIONS_DIR = path.join(DOCS_DIR, "decisions");
+
+const ALLOWED_DOCS_DIRS = new Set([
+  "roadmap",
+  "requirements",
+  "architecture",
+  "decisions",
+  "plans",
+  "development",
+  "guide",
+  "reference",
+  "troubleshooting",
+]);
 
 // CHECK 6: documentation that intentionally discusses path formats (e.g. the
 // Documentation Skill showing what NOT to write) can be exempted here instead
@@ -116,21 +131,82 @@ function checkWrongEnglishSuffixes() {
 }
 
 // CHECK 4
-function checkReadmeNavigation() {
-  const result = newResult("README language navigation");
+function checkBilingualPairsAndHeaders() {
+  const result = newResult("Bilingual pairs and headers");
+  const relSet = new Set(RELATIVE_MARKDOWN_FILES);
+
+  // CHANGELOG.md / CHANGELOG.en.md must exist as a pair.
+  if (relSet.has("CHANGELOG.md") && !relSet.has("CHANGELOG.en.md")) {
+    result.issues.push(issue("error", result.name, "Missing counterpart: CHANGELOG.en.md", "CHANGELOG.md"));
+  }
+  if (relSet.has("CHANGELOG.en.md") && !relSet.has("CHANGELOG.md")) {
+    result.issues.push(issue("error", result.name, "Missing counterpart: CHANGELOG.md", "CHANGELOG.en.md"));
+  }
+
+  // Collect every bilingual pair in the repository (any *.en.md and its <name>.md counterpart).
+  const checked = new Set();
   for (const rel of RELATIVE_MARKDOWN_FILES) {
-    const base = path.basename(rel);
-    if (base !== "README.md" && base !== "README.en.md") continue;
-    const text = readFileSync(path.join(REPO_ROOT, rel), "utf8");
-    if (base === "README.md" && !text.includes("README.en.md")) {
-      result.issues.push(
-        issue("error", result.name, "Chinese README does not link to README.en.md", rel)
-      );
+    if (!rel.endsWith(".en.md")) continue;
+    const zhRel = rel.slice(0, -6) + ".md";
+    if (!relSet.has(zhRel)) {
+      result.issues.push(issue("error", result.name, `Missing Chinese counterpart: ${path.basename(zhRel)}`, rel));
+      continue;
     }
-    if (base === "README.en.md" && !text.includes("README.md")) {
-      result.issues.push(
-        issue("error", result.name, "English README does not link to README.md", rel)
-      );
+
+    if (!checked.has(zhRel)) {
+      checked.add(zhRel);
+      const enBase = path.basename(rel);
+      const zhText = readFileSync(path.join(REPO_ROOT, zhRel), "utf8").replace(/^\uFEFF/, "").trimStart();
+      const zhHeaderPattern =
+        /^<div align="center">\r?\n\r?\n# [^\r\n]+\r?\n\r?\n中文 \| \[English\]\(\.\/([^)\s]+)\)\r?\n\r?\n<\/div>(?:\r?\n|$)/;
+      const zhMatch = zhText.match(zhHeaderPattern);
+      if (!zhMatch) {
+        result.issues.push(
+          issue(
+            "error",
+            result.name,
+            `Expected centered bilingual header with "中文 | [English](./${enBase})" at top of file`,
+            zhRel
+          )
+        );
+      } else if (zhMatch[1] !== enBase) {
+        result.issues.push(
+          issue(
+            "error",
+            result.name,
+            `Header language link points to "./${zhMatch[1]}", expected "./${enBase}"`,
+            zhRel
+          )
+        );
+      }
+    }
+
+    if (!checked.has(rel)) {
+      checked.add(rel);
+      const zhBase = path.basename(zhRel);
+      const enText = readFileSync(path.join(REPO_ROOT, rel), "utf8").replace(/^\uFEFF/, "").trimStart();
+      const enHeaderPattern =
+        /^<div align="center">\r?\n\r?\n# [^\r\n]+\r?\n\r?\n\[中文\]\(\.\/([^)\s]+)\) \| English\r?\n\r?\n<\/div>(?:\r?\n|$)/;
+      const enMatch = enText.match(enHeaderPattern);
+      if (!enMatch) {
+        result.issues.push(
+          issue(
+            "error",
+            result.name,
+            `Expected centered bilingual header with "[中文](./${zhBase}) | English" at top of file`,
+            rel
+          )
+        );
+      } else if (enMatch[1] !== zhBase) {
+        result.issues.push(
+          issue(
+            "error",
+            result.name,
+            `Header language link points to "./${enMatch[1]}", expected "./${zhBase}"`,
+            rel
+          )
+        );
+      }
     }
   }
   return result;
@@ -271,17 +347,104 @@ function checkEmptyDocuments() {
   return result;
 }
 
+// CHECK 11
+function checkDocsDirectories() {
+  const result = newResult("docs/ directory structure");
+  if (!existsSync(DOCS_DIR)) {
+    result.issues.push(issue("error", result.name, "Missing docs/ directory"));
+    return result;
+  }
+  const actual = new Set();
+  for (const entry of readdirSync(DOCS_DIR, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    actual.add(entry.name);
+    if (!ALLOWED_DOCS_DIRS.has(entry.name)) {
+      result.issues.push(
+        issue("error", result.name, `Unexpected docs/ subdirectory: ${entry.name}`, `docs/${entry.name}`)
+      );
+    }
+  }
+  for (const expected of ALLOWED_DOCS_DIRS) {
+    if (!actual.has(expected)) {
+      result.issues.push(
+        issue("error", result.name, `Missing expected docs/ subdirectory: ${expected}`, `docs/${expected}`)
+      );
+    }
+  }
+  return result;
+}
+
+// CHECK 12
+function checkRoadmapAndPlanBoundaries() {
+  const result = newResult("Roadmap and Plan boundaries");
+  const roadmapZh = path.join(ROADMAP_DIR, "README.md");
+  const roadmapEn = path.join(ROADMAP_DIR, "README.en.md");
+
+  if (!existsSync(roadmapZh)) {
+    result.issues.push(issue("error", result.name, "Missing docs/roadmap/README.md", "docs/roadmap/README.md"));
+  } else {
+    const text = stripCodeFences(readFileSync(roadmapZh, "utf8"));
+    if (!/^##\s+进度总账(?:\s|$)/m.test(text)) {
+      result.issues.push(
+        issue("error", result.name, 'docs/roadmap/README.md must contain a "## 进度总账" section', "docs/roadmap/README.md")
+      );
+    }
+  }
+
+  if (!existsSync(roadmapEn)) {
+    result.issues.push(issue("error", result.name, "Missing docs/roadmap/README.en.md", "docs/roadmap/README.en.md"));
+  } else {
+    const text = stripCodeFences(readFileSync(roadmapEn, "utf8"));
+    if (!/^##\s+Progress Ledger(?:\s|$)/m.test(text)) {
+      result.issues.push(
+        issue(
+          "error",
+          result.name,
+          'docs/roadmap/README.en.md must contain a "## Progress Ledger" section',
+          "docs/roadmap/README.en.md"
+        )
+      );
+    }
+  }
+
+  const planFiles = RELATIVE_MARKDOWN_FILES.filter((rel) => {
+    const abs = path.join(REPO_ROOT, rel);
+    return abs === PLANS_DIR || abs.startsWith(PLANS_DIR + path.sep);
+  });
+  const forbiddenHeading = /^#{1,6}\s+.*(?:进度总账|Progress Ledger)/i;
+  for (const rel of planFiles) {
+    const text = stripCodeFences(readFileSync(path.join(REPO_ROOT, rel), "utf8"));
+    const lines = text.split("\n");
+    for (const [index, line] of lines.entries()) {
+      if (forbiddenHeading.test(line)) {
+        result.issues.push(
+          issue(
+            "error",
+            result.name,
+            `docs/plans/ must not contain a progress ledger heading (${line.trim()}); move it to docs/roadmap/README.md`,
+            rel,
+            index + 1
+          )
+        );
+      }
+    }
+  }
+  return result;
+}
+
 const CHECKS = [
   checkReadmePairs,
   checkAgentNotePairs,
   checkWrongEnglishSuffixes,
-  checkReadmeNavigation,
+  checkBilingualPairsAndHeaders,
   checkMarkdownLinks,
   checkAbsolutePaths,
   checkAgentNoteFilenames,
   checkPlanConflicts,
   checkAdrNames,
   checkEmptyDocuments,
+  checkDocsDirectories,
+  checkRoadmapAndPlanBoundaries,
 ];
 
 function main() {

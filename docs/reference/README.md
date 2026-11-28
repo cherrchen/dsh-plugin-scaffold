@@ -1,6 +1,10 @@
+<div align="center">
+
 # 技术参考（Reference）
 
-English: [README.en.md](./README.en.md)
+中文 | [English](./README.en.md)
+
+</div>
 
 ## 这里存放什么
 

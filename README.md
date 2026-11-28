@@ -55,7 +55,7 @@ pnpm verify:all
 | 宿主服务键 | `dshPluginScaffold` | 你的服务键 |
 | Connection 通道 | `/dsh-plugin-scaffold` | 你的通道 |
 | patch 行 id | `dsh-plugin-scaffold-compat` / `-service` / `-client` | 你的行 id |
-| 文档与计划文件名 | 含 `dsh-plugin-scaffold` 的文件 | 你的文档名 |
+| 文档、路线图与计划 | 含 `dsh-plugin-scaffold` 的文件；`docs/roadmap/README.md`（及 `.en.md`）总账；`docs/plans/completed/` 脚手架历史计划 | 重命名为你的文档名；重置 `docs/roadmap/` 总账并清理脚手架历史计划 |
 
 一次定位所有需要改的地方：
 
@@ -120,7 +120,7 @@ pnpm verify:all         # 上面除 compat:check 外的完整链
 │   └── index.ts                     公共面 barrel；空 apply 同时承载裸包名 client 锚点行
 ├── tests/                           兼容性判定、patch 不变量、client 制品形态
 ├── scripts/                         冒烟、兼容性检查、打包门禁、升级流程、lefthook 安装器
-└── docs/                            需求、架构、ADR、计划、开发流程、参考与故障排查
+└── docs/                            路线图、需求、架构、ADR、计划、开发流程、用户指南、参考与故障排查
 ```
 
 ## 贡献指南
@@ -140,6 +140,7 @@ pnpm verify:all         # 上面除 compat:check 外的完整链
 ## 文档
 
 - [版本变更记录（CHANGELOG）](./CHANGELOG.md)
+- [路线图与进度总账](./docs/roadmap/README.md)
 - [用户指南](./docs/guide/README.md)
 - [脚手架需求](./docs/requirements/dsh-plugin-scaffold.md)
 - [DSH 插件 bundle 参考](./docs/reference/dsh-plugin-bundle.md)

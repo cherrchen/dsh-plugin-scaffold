@@ -38,12 +38,14 @@
 
 | 目录 | 存放内容 |
 | --- | --- |
+| `docs/roadmap/` | 跨版本路线图、里程碑状态、版本编号口径与进度总账（`docs/roadmap/README.md` 为唯一真源） |
 | `docs/requirements/` | 产品需求、系统需求、functional / non-functional requirements、constraints |
 | `docs/architecture/` | Current / Target Architecture、subsystem design、component boundaries、data flow、system-level technical design |
 | `docs/decisions/` | Architecture Decision Records、重要工程决策、有长期后果的技术选择 |
-| `docs/plans/active/` | 正在执行的大型 Feature / Refactor / Migration / Architecture Change / 长期开发任务 |
-| `docs/plans/completed/` | 已完成但仍具历史参考价值的 Plan |
+| `docs/plans/active/` | 正在执行的单次具体任务（Feature / Refactor / Migration / Architecture Change）实施计划 |
+| `docs/plans/completed/` | 已完成并归档的单次任务 Plan |
 | `docs/development/` | environment setup、development workflow、testing、lint、build、release、debugging、engineering practices |
+| `docs/guide/` | 面向使用者的操作细节与机制语义说明 |
 | `docs/reference/` | stable technical reference、API、schema、protocol、configuration reference、file format |
 | `docs/troubleshooting/` | recurring issue、symptoms、root cause、diagnosis、verified solution |
 | `.agent/note/` | 对未来 Coding Agent 有长期价值、且重新通过代码考古获得成本较高的知识 |
@@ -85,25 +87,44 @@ foo.en.md    English counterpart
 ```text
 所有 README
 .agent/note/ 下的正式 Markdown
+CHANGELOG.md / CHANGELOG.en.md
 ```
 
 暂时不强制双语的文档：ADR、Plan、Design、Reference、Troubleshooting Entry（除非未来规则改变）。
 
+所有成对双语文档（`<name>.md` 与 `<name>.en.md`）顶部必须使用统一的居中标题与语言切换栏格式（与根目录 `README.md` / `README.en.md` 完全一致）：
+
+中文版（`<name>.md`）：
+
+```markdown
+<div align="center">
+
+# <中文标题>
+
+中文 | [English](./<name>.en.md)
+
+</div>
+```
+
+英文版（`<name>.en.md`）：
+
+```markdown
+<div align="center">
+
+# <English Title>
+
+[中文](./<name>.md) | English
+
+</div>
+```
+
 ## 5. README Rules
 
-README 的职责是 orientation、navigation、entry point：这个目录是什么、这里有什么、重要内容在哪里、如何进入更详细的文档。
+README 的职责是 orientation、navigation、entry point：这个目录是什么、这里有什么、重要内容在哪里、如何进入更详细的文档。（`docs/roadmap/README.md` 例外，它同时承载跨版本路线图与进度总账的唯一真源。）
 
 README 不应逐渐变成完整的 Architecture Book、PRD、ADR 集合、Development Log 或巨型 Implementation Plan。
 
-任何 `README.md` 必须有对应的 `README.en.md`，反之亦然，且必须互相导航：
-
-```markdown
-English: [README.en.md](./README.en.md)
-```
-
-```markdown
-中文：[README.md](./README.md)
-```
+任何 `README.md` 必须有对应的 `README.en.md`，反之亦然，且必须使用上述标准头部完成互相导航。
 
 ## 6. Current State 与 Future State
 
@@ -127,11 +148,12 @@ ADR-0001-short-title.md
 
 ADR number 必须唯一，不允许重复使用。已经 Accepted 的 ADR 不应被直接重写来隐藏历史；如果设计改变，应将旧 ADR 标记为 Deprecated / Superseded，必要时创建新 ADR。
 
-## 8. Plan Lifecycle
+## 8. Roadmap 与 Plan 生命周期
 
-大型 feature、refactor、migration、architecture change 可以建立 `docs/plans/active/foo.md`。任务完成并验证后，移动为 `docs/plans/completed/foo.md`。
+- **Roadmap（`docs/roadmap/README.md` / `README.en.md`）**：跨版本路线图、里程碑状态、版本编号口径与发布状态的唯一真源。发生跨版本排期调整或发布状态变更（如发版前从“未发版”更新为“随 `vX.Y.Z` 发版”）时，直接更新 `docs/roadmap/README.md` 并同步 `README.en.md`。
+- **Plan（`docs/plans/active/` → `docs/plans/completed/`）**：仅存放**单次具体任务**（大型 feature、refactor、migration、architecture change）的实施设计与执行计划。开发开始前在 `docs/plans/active/YYYY-MM-DD-<short-title>.md` 建档；任务完成并合入/验证后，移入 `docs/plans/completed/` 归档。
 
-不要长期把完成的 Plan 留在 active，也不要因为实现完成就删除 Plan——Plan 同时是项目历史的一部分。模板见 `.agent/templates/plan.md`。
+严禁在 `docs/plans/` 下维护跨版本路线图或“进度总账 / Progress Ledger”章节；不要长期把已完成的 Plan 留在 `active/`，也不要因为实现完成就删除 Plan——Plan 同时是项目历史的一部分。Plan 模板见 `.agent/templates/plan.md`。
 
 ## 9. 文件命名规范
 

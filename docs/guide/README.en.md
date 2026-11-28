@@ -1,6 +1,10 @@
+<div align="center">
+
 # User Guide
 
-中文：[README.md](./README.md)
+[中文](./README.md) | English
+
+</div>
 
 The user-facing guide: the top-level README covers the "how"; this guide fills in the "why" and the exact semantics, for the moments the defaults don't cover.
 

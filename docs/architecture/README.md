@@ -1,6 +1,10 @@
+<div align="center">
+
 # 架构文档（Architecture）
 
-English: [README.en.md](./README.en.md)
+中文 | [English](./README.en.md)
+
+</div>
 
 ## 这里存放什么
 

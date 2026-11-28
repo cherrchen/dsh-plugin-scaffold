@@ -55,7 +55,7 @@ Every identifier in the scaffold is concentrated in a small set of names. When d
 | Host service key | `dshPluginScaffold` | your service key |
 | Connection channel | `/dsh-plugin-scaffold` | your channel |
 | Patch row ids | `dsh-plugin-scaffold-compat` / `-service` / `-client` | your row ids |
-| Documentation and plan filenames | the files containing `dsh-plugin-scaffold` | your document names |
+| Documentation, roadmap, and plans | files containing `dsh-plugin-scaffold`; `docs/roadmap/README.md` (and `.en.md`) ledger; scaffold history in `docs/plans/completed/` | rename to your document names; reset the `docs/roadmap/` ledger and remove scaffold history plans |
 
 Locate every place that needs changing:
 
@@ -120,7 +120,7 @@ pnpm verify:all         # the full chain above minus compat:check
 │   └── index.ts                     public-surface barrel; its no-op apply also backs the bare-name client-graph anchor row
 ├── tests/                           compatibility verdicts, patch invariants, client-artifact shape
 ├── scripts/                         smokes, compatibility check, pack gate, upgrade flow, lefthook installer
-└── docs/                            requirements, architecture, ADRs, plans, development, reference, troubleshooting
+└── docs/                            roadmap, requirements, architecture, ADRs, plans, development, guide, reference, troubleshooting
 ```
 
 ## Contributing
@@ -140,6 +140,7 @@ pnpm verify:all         # the full chain above minus compat:check
 ## Documentation
 
 - [CHANGELOG](./CHANGELOG.md)
+- [Roadmap & Progress Ledger](./docs/roadmap/README.md)
 - [User guide](./docs/guide/README.md)
 - [Scaffold requirements](./docs/requirements/dsh-plugin-scaffold.md)
 - [DSH plugin bundle reference](./docs/reference/dsh-plugin-bundle.md)

@@ -1,6 +1,10 @@
+<div align="center">
+
 # Agent Note：DSH 兼容性契约
 
-English: [dsh-compat-contract.en.md](./dsh-compat-contract.en.md)
+中文 | [English](./dsh-compat-contract.en.md)
+
+</div>
 
 本仓库把“本插件支持哪些上游版本”做成了代码契约。后续 Agent 在本仓库工作时，这份笔记记下最容易踩的几个坑。
 

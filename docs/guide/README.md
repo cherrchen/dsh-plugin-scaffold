@@ -1,6 +1,10 @@
+<div align="center">
+
 # 用户指南
 
-English: [README.en.md](./README.en.md)
+中文 | [English](./README.en.md)
+
+</div>
 
 面向使用者的指南：README 只写“怎么做”，这里补上“为什么”与“具体语义”，遇到非默认情形时查阅。
 

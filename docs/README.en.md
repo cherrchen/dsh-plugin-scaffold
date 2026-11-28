@@ -1,17 +1,22 @@
+<div align="center">
+
 # Project Documentation
 
-This directory holds the project's long-term documentation and engineering knowledge.
+[中文](./README.md) | English
 
-中文：[README.md](./README.md)
+</div>
+
+This directory holds the project's long-term documentation and engineering knowledge.
 
 ## Documentation Map
 
 | Directory | Purpose |
 | --- | --- |
+| [`roadmap/`](./roadmap/README.md) | Cross-version roadmap, milestone status, numbering rules, and progress ledger (single source of truth) |
 | [`requirements/`](./requirements/README.md) | Product, functional, and non-functional requirements |
 | [`architecture/`](./architecture/README.md) | Current architecture, target architecture, and system design |
 | [`decisions/`](./decisions/README.md) | Architecture Decision Records |
-| [`plans/`](./plans/README.md) | Active and completed implementation plans |
+| [`plans/`](./plans/README.md) | Active and completed single-task implementation plans |
 | [`development/`](./development/README.md) | Development workflow and engineering practices |
 | [`guide/`](./guide/README.md) | User guide: the operational detail the top-level README omits |
 | [`reference/`](./reference/README.md) | Stable technical reference |
@@ -23,8 +28,9 @@ The project is a product-agnostic DSH plugin scaffold under one hard constraint:
 
 | Document | Location |
 | --- | --- |
+| Roadmap & progress ledger | [`roadmap/README.md`](./roadmap/README.md) |
 | Requirements | [`requirements/dsh-plugin-scaffold.md`](./requirements/dsh-plugin-scaffold.md) |
-| Development path and progress ledger (plan) | [`plans/active/2026-10-20-dsh-plugin-scaffold.md`](./plans/active/2026-10-20-dsh-plugin-scaffold.md) |
+| Scaffold initialization plan (archived) | [`plans/completed/2026-10-20-dsh-plugin-scaffold.md`](./plans/completed/2026-10-20-dsh-plugin-scaffold.md) |
 | DSH plugin bundle reference | [`reference/dsh-plugin-bundle.md`](./reference/dsh-plugin-bundle.md) |
 | Compatibility code contract (ADR-0001) | [`decisions/ADR-0001-dsh-compat-contract.md`](./decisions/ADR-0001-dsh-compat-contract.md) |
 | Upstream coupling policy (ADR-0002) | [`decisions/ADR-0002-upstream-coupling-policy.md`](./decisions/ADR-0002-upstream-coupling-policy.md) |

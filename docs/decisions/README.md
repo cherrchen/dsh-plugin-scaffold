@@ -1,6 +1,10 @@
+<div align="center">
+
 # 决策记录（Architecture Decision Records）
 
-English: [README.en.md](./README.en.md)
+中文 | [English](./README.en.md)
+
+</div>
 
 ## 这里存放什么
 

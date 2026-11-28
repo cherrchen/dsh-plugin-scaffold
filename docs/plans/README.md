@@ -1,24 +1,28 @@
+<div align="center">
+
 # 开发计划（Plans）
 
-English: [README.en.md](./README.en.md)
+中文 | [English](./README.en.md)
+
+</div>
 
 ## 这里存放什么
 
-大型开发任务的实施计划，例如：
+仅存放**单次具体任务**（大型开发任务、重构或迁移）的实施设计与执行计划，例如：
 
-- feature；
-- refactor；
-- migration；
-- architectural change。
+- 单次 feature 开发；
+- 模块 refactor；
+- 版本或架构 migration；
+- 单项 architectural change。
 
 ## 目录结构
 
 ```text
-active/     正在执行或尚未开始的计划
-completed/  已完成的计划
+active/     正在执行或尚未开始的单次任务计划
+completed/  已完成并归档的单次任务计划
 ```
 
-任务完成后，将计划从 `active/` 迁移到 `completed/`：
+任务完成并验证合入后，将计划从 `active/` 迁移到 `completed/`：
 
 ```text
 active/
@@ -30,22 +34,18 @@ completed/
 
 ## 不应该存放什么
 
+- **跨版本路线图、里程碑排期或进度总账**（唯一真源在 [`../roadmap/README.md`](../roadmap/README.md)，严禁在 `docs/plans/` 内维护）；
 - 小型任务的临时 TODO；
 - 已被放弃且无参考价值的草稿（可直接删除）；
 - 正式设计文档（放入 `../architecture/` 或使用 `../../.agent/templates/design.md`）。
 
 ## 当前状态
 
-active：
+active：暂无。
 
-- [2026-10-20-dsh-plugin-scaffold.md](./active/2026-10-20-dsh-plugin-scaffold.md) — DSH 插件脚手架开发路径与**进度总账**：初始化（bundle 骨架、兼容性契约、构建/验证链、文档体系）已完成，`v0.0.0` 未发布。
+completed：
 
-completed：暂无。
-
-### 编号口径
-
-- 本仓库只有初始化阶段；派生项目自行建立里程碑。
-- 唯一真源：[路线图的进度总账](./active/2026-10-20-dsh-plugin-scaffold.md#进度总账)。
+- [2026-10-20-dsh-plugin-scaffold.md](./completed/2026-10-20-dsh-plugin-scaffold.md) — DSH 插件脚手架初始化实施计划（已完成归档；版本进度、编号口径与发布状态见[路线图](../roadmap/README.md)）。
 
 ## 推荐命名
 

@@ -1,12 +1,16 @@
+<div align="center">
+
 # Changelog
+
+中文 | [English](./CHANGELOG.en.md)
+
+</div>
 
 本文件记录每个**已发布**版本对使用者可见的变更。
 
-English: [CHANGELOG.en.md](./CHANGELOG.en.md)
-
 - 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 - 安装方式、受支持的上游运行时与已知限制见 [README](./README.md)。
-- 每个版本的实施证据、编号口径与发布状态见[路线图 §进度总账](./docs/plans/active/2026-10-20-dsh-plugin-scaffold.md#进度总账)；GitHub Release 的正文由 `scripts/release-notes.mjs` 从 commit 历史生成，是本文件之外的完整原始清单。
+- 每个版本的实施证据、编号口径与发布状态见[路线图 §进度总账](./docs/roadmap/README.md#进度总账)；GitHub Release 的正文由 `scripts/release-notes.mjs` 从 commit 历史生成，是本文件之外的完整原始清单。
 
 ## [Unreleased]
 

@@ -2,7 +2,10 @@
 # repository-wide gate matrix.
 # Install: `node scripts/install-lefthook.mjs` (runs automatically via postinstall).
 
+no_tty: true
+
 pre-commit:
+  parallel: false
   jobs:
     - name: lint (staged)
       glob: '*.{ts,tsx,mts,cts,mjs}'
@@ -10,7 +13,7 @@ pre-commit:
       stage_fixed: true
 
     - name: whitespace (staged)
-      run: git diff --cached --check
+      run: git --no-pager diff --cached --check
 
 pre-push:
   jobs:

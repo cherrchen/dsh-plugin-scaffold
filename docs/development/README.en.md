@@ -1,6 +1,10 @@
+<div align="center">
+
 # Development
 
-中文：[README.md](./README.md)
+[中文](./README.md) | English
+
+</div>
 
 ## What Belongs Here
 

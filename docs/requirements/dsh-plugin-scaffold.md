@@ -1,8 +1,8 @@
 # 需求文档：DSH 插件脚手架（out-of-tree，不改上游）
 
-> 状态：初始化完成（`v0.0.0`，未发布）。进度与发布状态的唯一真源见[路线图 §进度总账](../plans/active/2026-10-20-dsh-plugin-scaffold.md#进度总账)。| 日期：2026-10-20
+> 状态：初始化完成（`v0.0.0`，未发布）。进度与发布状态的唯一真源见[路线图 §进度总账](../roadmap/README.md#进度总账)。| 日期：2026-10-20
 > **硬约束：不得修改上游仓库（deepseek-harness）中任何包**——全部产物是外部插件/bundle，通过 `dsh plugin add` 或 profile patch 组合安装。
-> 机制说明：[DSH 插件 bundle 参考](../reference/dsh-plugin-bundle.md)；排期：[路线图](../plans/active/2026-10-20-dsh-plugin-scaffold.md)
+> 机制说明：[DSH 插件 bundle 参考](../reference/dsh-plugin-bundle.md)；排期：[路线图](../roadmap/README.md)
 
 ## 1. 需求陈述
 

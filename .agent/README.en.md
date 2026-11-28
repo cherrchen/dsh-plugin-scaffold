@@ -1,6 +1,10 @@
+<div align="center">
+
 # .agent/
 
-中文：[README.md](./README.md)
+[中文](./README.md) | English
+
+</div>
 
 This directory holds supporting materials produced or needed by Coding Agents during their work.
 

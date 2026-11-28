@@ -1,6 +1,6 @@
 # 插件开发工作流：构建、测试与冒烟
 
-> 状态：初始化完成；进度、编号与发布状态的唯一真源见[路线图 §进度总账](../plans/active/2026-10-20-dsh-plugin-scaffold.md#进度总账)。本文记录本仓库当前**真实存在**的命令、运行时约束与验证机制；未实现的流程不要写在这里。
+> 状态：初始化完成；进度、编号与发布状态的唯一真源见[路线图 §进度总账](../roadmap/README.md#进度总账)。本文记录本仓库当前**真实存在**的命令、运行时约束与验证机制；未实现的流程不要写在这里。
 > 相关：[需求](../requirements/dsh-plugin-scaffold.md)、[ADR-0002 上游耦合策略](../decisions/ADR-0002-upstream-coupling-policy.md)、[ADR-0001 DSH 兼容性代码契约](../decisions/ADR-0001-dsh-compat-contract.md)
 
 ## 1. 目标运行时与版本策略
@@ -78,3 +78,4 @@ pnpm docs:check         # 文档结构检查
 | `pnpm <script>` 报 `ERR_PNPM_UNEXPECTED_STORE` 或 `ABORTED_REMOVE_MODULES_DIR_NO_TTY` | checkout 里存在陈旧的 `.pnpm-store/`（被 gitignore），而 `node_modules` 链接自磁盘级 store | 最快解除：`CI=true pnpm <script>`。根治：删掉陈旧的仓库内 `.pnpm-store/`；或 `pnpm config set store-dir <node_modules 实际链接的 store>`；或直接 `node scripts/<smoke>.mjs`（CI 不受影响，它本来就有 `CI=true`） |
 | `ERR_PNPM_IGNORED_BUILDS` | 有构建脚本的依赖未在 `pnpm-workspace.yaml` 声明 | 把该依赖加入 `allowBuilds`（需要构建）或 `allowBuilds: false`（明确不需要）；当前 `lefthook` 为 `true`、`esbuild` 为 `false` |
 | lefthook 钩子没生效 | 还没跑过 `pnpm hooks:install`，或 `core.hooksPath` 被外部覆盖 | `pnpm hooks:install` 重新安装；安装器把钩子放进 worktree 本地目录并做归属标记，不会覆盖你已有的 hooks 配置 |
+| pre-commit 在 `lint (staged)` 后停住 | `whitespace (staged)` 的 `git diff` 在 Lefthook 分配的伪终端里启动了 `less`，分页器等待按键 | `lefthook.yml` 用 `git --no-pager diff --cached --check` 直接执行空白检查 |

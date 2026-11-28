@@ -1,6 +1,10 @@
+<div align="center">
+
 # .agent/
 
-English: [README.en.md](./README.en.md)
+中文 | [English](./README.en.md)
+
+</div>
 
 本目录用于 Coding Agent 工作过程中产生或需要的辅助资料。
 
